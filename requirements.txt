@@ -1,0 +1,5 @@
+# coffee-ai-bot/requirements.txt
+
+aiogram==3.4.1
+httpx==0.26.0
+python-dotenv==1.0.0

@@ -1,0 +1,23 @@
+name: Deploy Bot to Warp
+
+on:
+push:
+branches: [main]
+workflow_dispatch:
+
+jobs:
+deploy:
+runs-on: ubuntu-latest
+
+```
+steps:
+  - uses: actions/checkout@v3
+  
+  - name: Deploy to Warp
+    env:
+      WARP_TOKEN: ${{ secrets.WARP_TOKEN }}
+    run: |
+      curl -fsSL https://warp.dev/install.sh | sh
+      warp login --token $WARP_TOKEN
+      warp deploy --service coffee-ai-bot --wait
+```
